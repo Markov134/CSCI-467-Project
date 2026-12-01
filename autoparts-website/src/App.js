@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import { homeLinks, customerLinks, adminLinks, warehouseLinks } from './components/navLinks';
 import CustomerPage from './pages/customer/CustomerPage';
+import Register from './pages/customer/Register';
 import AdminPage from './pages/admin/AdminPage';
 import OrderPage from './pages/admin/OrderPage';
 import ReturnsOrders from './pages/customer/ReturnsOrders';
@@ -38,6 +39,7 @@ function App() {
             <Route path="/returnorder" element={<ReturnsOrders />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/signin" element={<SignIn />} />
+            <Route path="/register" element={<Register />} />
           </Route>
 
           <Route element={<Layout links={adminLinks} />}>
