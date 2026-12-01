@@ -1,11 +1,20 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import styles from '../../Styles/Styles.module.css';
 import Card from 'react-bootstrap/Card';
 import CardGroup from 'react-bootstrap/CardGroup';
 import Col from 'react-bootstrap/Col';
 import Row from 'react-bootstrap/Row';
+import Button from 'react-bootstrap/Button';
 
 function CustomerPage() {
+    const navigate = useNavigate();
+
+    function handleSearchKeyDown(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            navigate('/search');
+        }
+    }
     return (
         <div className={styles.background}>
             <header>
@@ -80,20 +89,32 @@ function CustomerPage() {
                                 <option>Tools and Equipment</option>
                                 <option>Paint and Body</option>
                             </select>
-                            <input type="search" placeholder="Search Autoparts" className={styles.search_bar} />
+                            <input type="search" placeholder="Search Autoparts" className={styles.search_bar} onKeyDown={handleSearchKeyDown} />
                         </div>
                     </div>
 
                     <div className={styles.nav_right}>
                         <div>
-                            <p>Have an account? <Link to="/signin">Sign in</Link></p>
+                            <Button
+                                as={Link}
+                                to="/signin" variant="outline-info">
+                                Sign in
+                            </Button>
                         </div>
 
                         <div>
-                            <Link to="/returnorder">Return and orders</Link>
+                            <Button
+                                as={Link}
+                                to="/returnorder" variant="outline-primary">
+                                Return and Orders
+                            </Button>
                         </div>
                         <div>
-                            <Link to="/cart">Shopping cart image</Link>
+                            <Button
+                                as={Link}
+                                to="/cart" variant="outline-secondary">
+                                Shopping Cart
+                            </Button>
                         </div>
                     </div>
                 </nav>
@@ -104,16 +125,13 @@ function CustomerPage() {
                 <Row xs={1} md={4} className="g-4">
                     {Array.from({ length: 8 }).map((_, idx) => (
                         <Col key={idx}>
-                            <Card>
+                            <Card
+                                as={Link}
+                                to="/search">
                                 <Card.Img variant="top" src="/transmission.png" />
 
                                 <Card.Body>
                                     <Card.Title>Card title</Card.Title>
-                                    <Card.Text>
-                                        This is a longer card with supporting text below as a natural
-                                        lead-in to additional content. This content is a little bit
-                                        longer.
-                                    </Card.Text>
                                 </Card.Body>
                             </Card>
                         </Col>
@@ -126,43 +144,57 @@ function CustomerPage() {
                         <p>Put best sellers here</p>
                         <CardGroup>
                             <div className="d-flex flex-nowrap overflow-x-auto gap-3 pb-3" >
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}>
+                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
+                                    as={Link}
+                                    to="/search">
                                     <Card.Img variant="top" src="/transmission.png" />
                                     <Card.Body>
                                         <Card.Title>Transmission</Card.Title>
                                     </Card.Body>
                                 </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}>
+                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
+                                    as={Link}
+                                    to="/search">
                                     <Card.Img variant="top" src="/transmission.png" />
                                     <Card.Body>
                                         <Card.Title>Transmission</Card.Title>
                                     </Card.Body>
                                 </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }} >
+                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
+                                    as={Link}
+                                    to="/search">
                                     <Card.Img variant="top" src="/transmission.png" />
                                     <Card.Body>
                                         <Card.Title>Transmission</Card.Title>
                                     </Card.Body>
                                 </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }} >
+                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
+                                    as={Link}
+                                    to="/search">
                                     <Card.Img variant="top" src="/transmission.png" />
                                     <Card.Body>
                                         <Card.Title>Transmission</Card.Title>
                                     </Card.Body>
                                 </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }} >
+                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
+                                    as={Link}
+                                    to="/search">
                                     <Card.Img variant="top" src="/transmission.png" />
                                     <Card.Body>
                                         <Card.Title>Transmission</Card.Title>
                                     </Card.Body>
                                 </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }} >
+                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
+                                    as={Link}
+                                    to="/search">
                                     <Card.Img variant="top" src="/transmission.png" />
                                     <Card.Body>
                                         <Card.Title>Transmission</Card.Title>
                                     </Card.Body>
                                 </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }} >
+                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
+                                    as={Link}
+                                    to="/search">
                                     <Card.Img variant="top" src="/transmission.png" />
                                     <Card.Body>
                                         <Card.Title>Transmission</Card.Title>
@@ -180,43 +212,57 @@ function CustomerPage() {
                         <p>Put discounts Here</p>
                         <CardGroup>
                             <div className="d-flex flex-nowrap overflow-x-auto gap-3 pb-3" >
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}>
+                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
+                                    as={Link}
+                                    to="/search">
                                     <Card.Img variant="top" src="/transmission.png" />
                                     <Card.Body>
                                         <Card.Title>Transmission</Card.Title>
                                     </Card.Body>
                                 </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}>
+                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
+                                    as={Link}
+                                    to="/search">
                                     <Card.Img variant="top" src="/transmission.png" />
                                     <Card.Body>
                                         <Card.Title>Transmission</Card.Title>
                                     </Card.Body>
                                 </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }} >
+                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
+                                    as={Link}
+                                    to="/search">
                                     <Card.Img variant="top" src="/transmission.png" />
                                     <Card.Body>
                                         <Card.Title>Transmission</Card.Title>
                                     </Card.Body>
                                 </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }} >
+                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
+                                    as={Link}
+                                    to="/search">
                                     <Card.Img variant="top" src="/transmission.png" />
                                     <Card.Body>
                                         <Card.Title>Transmission</Card.Title>
                                     </Card.Body>
                                 </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }} >
+                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
+                                    as={Link}
+                                    to="/search">
                                     <Card.Img variant="top" src="/transmission.png" />
                                     <Card.Body>
                                         <Card.Title>Transmission</Card.Title>
                                     </Card.Body>
                                 </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }} >
+                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
+                                    as={Link}
+                                    to="/search">
                                     <Card.Img variant="top" src="/transmission.png" />
                                     <Card.Body>
                                         <Card.Title>Transmission</Card.Title>
                                     </Card.Body>
                                 </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }} >
+                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
+                                    as={Link}
+                                    to="/search">
                                     <Card.Img variant="top" src="/transmission.png" />
                                     <Card.Body>
                                         <Card.Title>Transmission</Card.Title>
