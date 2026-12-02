@@ -1,14 +1,14 @@
-datasource db {
-  provider = "postgresql"
+generator client {
+  provider = "prisma-client"
+  output   = "../src/lib/prisma/schema.prisma"
 }
 
-generator client {
-  provider = "prisma-client-js"
+datasource db {
+  provider = "postgresql"
 }
 
 model ProjectItem {
   id    Int     @id @default(autoincrement())
   title String
   done  Boolean @default(false)
-  
 }
