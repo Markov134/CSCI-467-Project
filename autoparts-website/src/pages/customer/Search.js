@@ -125,6 +125,10 @@ function SearchPage() {
             return 0;
         });
 
+    const alertClicked = () => {
+        alert('Item Added To Cart');
+    };
+
     return (
         <div className={styles.background}>
             <Container>
@@ -248,7 +252,10 @@ function SearchPage() {
                                             <Button
                                                 variant="outline-primary"
                                                 disabled={(part.quantity ?? 0) <= 0}
-                                                onClick={() => handleAddToCart(part)}
+                                                onClick={() => {
+                                                    handleAddToCart(part);
+                                                    alertClicked();
+                                                }}
                                             >
                                                 Add to cart
                                             </Button>

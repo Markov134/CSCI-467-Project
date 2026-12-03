@@ -12,6 +12,7 @@ import About from './pages/home/About';
 import Cart from './pages/customer/Cart';
 import WarehousePage from './pages/warehouse/WarehousePage';
 import ReceivingDeskPage from './pages/warehouse/ReceivingDeskPage';
+import Checkout from './pages/customer/Checkout';
 import WorkstationPage from './pages/warehouse/WorkstationPage';
 import HomePage from './pages/home/HomePage.js';
 import LoginPage from './pages/login/LoginPage.js';
@@ -42,6 +43,7 @@ function App() {
             <Route path="/signin" element={<SignIn />} />
             <Route path="/register" element={<Register />} />
             <Route path="/search" element={<Search />} />
+            <Route path="checkout" element={<Checkout />} />
           </Route>
 
           <Route element={<Layout links={adminLinks} />}>
