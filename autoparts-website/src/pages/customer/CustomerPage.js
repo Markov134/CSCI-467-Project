@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import styles from '../../Styles/Styles.module.css';
 import Card from 'react-bootstrap/Card';
@@ -5,9 +6,45 @@ import CardGroup from 'react-bootstrap/CardGroup';
 import Col from 'react-bootstrap/Col';
 import Row from 'react-bootstrap/Row';
 import Button from 'react-bootstrap/Button';
+import { getParts, getTable } from '../../api';
+
+const Choices = [
+    { label: 'Battery', src: '/battery.jpg' },
+    { label: 'Brake', src: '/brake.png' },
+    { label: 'Filter', src: '/filter.png' },
+    { label: 'Fuel', src: '/fuel.png' },
+    { label: 'Fuse', src: '/fuse.png' },
+    { label: 'Mats', src: '/mats.png' },
+    { label: 'Oil', src: '/oil.jpg' },
+    { label: 'Suspension', src: '/suspension.jpg' }
+];
 
 function CustomerPage() {
     const navigate = useNavigate();
+    const [bestSellers, setBestSellers] = useState([]);
+
+    useEffect(() => {
+        async function loadData() {
+            const allParts = (await getParts()) || [];
+            const orderItems = (await getTable('order_item')) || [];
+            const soldCounts = {};
+
+            for (const item of orderItems) {
+                const num = Number(item.part_number);
+                soldCounts[num] = (soldCounts[num] || 0) + (Number(item.quantity) || 0);
+            }
+
+            const ranked = allParts
+                .map((p) => ({ ...p, totalSold: soldCounts[Number(p.number)] || 0 }))
+                .filter((p) => p.totalSold > 0)
+                .sort((a, b) => b.totalSold - a.totalSold)
+                .slice(0, 6);
+
+            setBestSellers(ranked.length > 0 ? ranked : allParts.slice(0, 8));
+        }
+
+        loadData();
+    }, []);
 
     function handleSearchKeyDown(e) {
         if (e.key === 'Enter') {
@@ -15,6 +52,12 @@ function CustomerPage() {
             navigate('/search');
         }
     }
+
+    function handleItemClick(part) {
+        const name = part.description || part.number || '';
+        navigate('/search?item=${encodeURIComponent(name)}');
+    }
+
     return (
         <div className={styles.background}>
             <header>
@@ -123,15 +166,16 @@ function CustomerPage() {
             <main>
                 <h1>Top Sellers</h1>
                 <Row xs={1} md={4} className="g-4">
-                    {Array.from({ length: 8 }).map((_, idx) => (
-                        <Col key={idx}>
+                    {Choices.map((item) => (
+                        <Col key={item.label}>
                             <Card
                                 as={Link}
-                                to="/search">
-                                <Card.Img variant="top" src="/transmission.png" />
-
+                                to={`/search?item=${encodeURIComponent(item.label)}`}
+                                className="h-100 text-decoration-none text-dark"
+                            >
+                                <Card.Img variant="top" src={item.src} alt={item.label} />
                                 <Card.Body>
-                                    <Card.Title>Card title</Card.Title>
+                                    <Card.Title>{item.label}</Card.Title>
                                 </Card.Body>
                             </Card>
                         </Col>
@@ -139,138 +183,31 @@ function CustomerPage() {
                 </Row>
 
                 <h1>Best Sellers</h1>
-                <div>
-                    <div className="container py-5">
-                        <p>Put best sellers here</p>
-                        <CardGroup>
-                            <div className="d-flex flex-nowrap overflow-x-auto gap-3 pb-3" >
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
-                                    as={Link}
-                                    to="/search">
-                                    <Card.Img variant="top" src="/transmission.png" />
-                                    <Card.Body>
-                                        <Card.Title>Transmission</Card.Title>
-                                    </Card.Body>
-                                </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
-                                    as={Link}
-                                    to="/search">
-                                    <Card.Img variant="top" src="/transmission.png" />
-                                    <Card.Body>
-                                        <Card.Title>Transmission</Card.Title>
-                                    </Card.Body>
-                                </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
-                                    as={Link}
-                                    to="/search">
-                                    <Card.Img variant="top" src="/transmission.png" />
-                                    <Card.Body>
-                                        <Card.Title>Transmission</Card.Title>
-                                    </Card.Body>
-                                </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
-                                    as={Link}
-                                    to="/search">
-                                    <Card.Img variant="top" src="/transmission.png" />
-                                    <Card.Body>
-                                        <Card.Title>Transmission</Card.Title>
-                                    </Card.Body>
-                                </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
-                                    as={Link}
-                                    to="/search">
-                                    <Card.Img variant="top" src="/transmission.png" />
-                                    <Card.Body>
-                                        <Card.Title>Transmission</Card.Title>
-                                    </Card.Body>
-                                </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
-                                    as={Link}
-                                    to="/search">
-                                    <Card.Img variant="top" src="/transmission.png" />
-                                    <Card.Body>
-                                        <Card.Title>Transmission</Card.Title>
-                                    </Card.Body>
-                                </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
-                                    as={Link}
-                                    to="/search">
-                                    <Card.Img variant="top" src="/transmission.png" />
-                                    <Card.Body>
-                                        <Card.Title>Transmission</Card.Title>
-                                    </Card.Body>
-                                </Card>
-
-                            </div>
-                        </CardGroup>
-                    </div>
-                </div>
-
-                <h1>Discounts</h1>
-                <div>
-                    <div className="container py-5">
-                        <p>Put discounts Here</p>
-                        <CardGroup>
-                            <div className="d-flex flex-nowrap overflow-x-auto gap-3 pb-3" >
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
-                                    as={Link}
-                                    to="/search">
-                                    <Card.Img variant="top" src="/transmission.png" />
-                                    <Card.Body>
-                                        <Card.Title>Transmission</Card.Title>
-                                    </Card.Body>
-                                </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
-                                    as={Link}
-                                    to="/search">
-                                    <Card.Img variant="top" src="/transmission.png" />
-                                    <Card.Body>
-                                        <Card.Title>Transmission</Card.Title>
-                                    </Card.Body>
-                                </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
-                                    as={Link}
-                                    to="/search">
-                                    <Card.Img variant="top" src="/transmission.png" />
-                                    <Card.Body>
-                                        <Card.Title>Transmission</Card.Title>
-                                    </Card.Body>
-                                </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
-                                    as={Link}
-                                    to="/search">
-                                    <Card.Img variant="top" src="/transmission.png" />
-                                    <Card.Body>
-                                        <Card.Title>Transmission</Card.Title>
-                                    </Card.Body>
-                                </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
-                                    as={Link}
-                                    to="/search">
-                                    <Card.Img variant="top" src="/transmission.png" />
-                                    <Card.Body>
-                                        <Card.Title>Transmission</Card.Title>
-                                    </Card.Body>
-                                </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
-                                    as={Link}
-                                    to="/search">
-                                    <Card.Img variant="top" src="/transmission.png" />
-                                    <Card.Body>
-                                        <Card.Title>Transmission</Card.Title>
-                                    </Card.Body>
-                                </Card>
-                                <Card className="flex-shrink-0" style={{ width: '200px', height: '200px' }}
-                                    as={Link}
-                                    to="/search">
-                                    <Card.Img variant="top" src="/transmission.png" />
-                                    <Card.Body>
-                                        <Card.Title>Transmission</Card.Title>
-                                    </Card.Body>
-                                </Card>
-
-                            </div>
-                        </CardGroup>
+                <div className="container py-5">
+                    <div className="d-flex flex-nowrap overflow-x-auto gap-3 pb-3">
+                        {bestSellers.map((part) => (
+                            <Card
+                                key={part.number}
+                                onClick={() => handleItemClick(part)}
+                                className="flex-shrink-0"
+                                style={{ width: '200px', cursor: 'pointer' }}
+                            >
+                                <Card.Img
+                                    variant="top"
+                                    src={part.pictureurl || part.pictureURL || '/transmission.png'}
+                                    style={{ height: '110px', objectFit: 'cover' }}
+                                />
+                                <Card.Body>
+                                    <Card.Title className="fs-6 text-truncate">
+                                        {part.description}
+                                    </Card.Title>
+                                    <Card.Text>${Number(part.price)}</Card.Text>
+                                    {part.totalSold > 0 && (
+                                        <Card.Text>{part.totalSold} bought</Card.Text>
+                                    )}
+                                </Card.Body>
+                            </Card>
+                        ))}
                     </div>
                 </div>
             </main>
