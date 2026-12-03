@@ -41,6 +41,9 @@ function SignIn() {
                 return;
             }
 
+            const userObj = data.user || { email: email.trim() };
+            localStorage.setItem('seas_user', JSON.stringify(userObj));
+
             navigate('/customer');
         } catch {
             setError('Could not reach the server. Try again.');

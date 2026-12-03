@@ -20,6 +20,8 @@ function SearchPage() {
     const [maxPrice, setMaxPrice] = useState('');
     const [sortBy, setSortBy] = useState('Featured');
     const [inStockOnly, setInStockOnly] = useState(false);
+    const [userEmail, setUserEmail] = useState('');
+    const [hoverSignOut, setHoverSignOut] = useState(false);
 
     useEffect(() => {
         setQuery(startQuery);
@@ -33,6 +35,14 @@ function SearchPage() {
             }
         }
         loadParts();
+    }, []);
+
+    useEffect(() => {
+        const saved = localStorage.getItem('seas_user');
+        if (saved) {
+            const user = JSON.parse(saved);
+            setUserEmail(user.email || user);
+        }
     }, []);
 
     function handleAddToCart(part) {
@@ -129,6 +139,12 @@ function SearchPage() {
         alert('Item Added To Cart');
     };
 
+    function handleSignOut() {
+        localStorage.removeItem('seas_user');
+        setUserEmail('');
+        setHoverSignOut(false);
+    }
+
     return (
         <div className={styles.background}>
             <Container>
@@ -143,9 +159,20 @@ function SearchPage() {
                         <Button as={Link} to="/cart" variant="secondary">
                             Cart
                         </Button>
-                        <Button as={Link} to="/signin" variant="primary">
-                            Sign In
-                        </Button>
+                        {userEmail ? (
+                            <Button
+                                variant={hoverSignOut ? 'outline-danger' : 'outline-info'}
+                                onMouseEnter={() => setHoverSignOut(true)}
+                                onMouseLeave={() => setHoverSignOut(false)}
+                                onClick={handleSignOut}
+                            >
+                                {hoverSignOut ? 'Sign out' : userEmail}
+                            </Button>
+                        ) : (
+                            <Button as={Link} to="/signin" variant="outline-info">
+                                Sign in
+                            </Button>
+                        )}
                     </div>
                 </div>
 
