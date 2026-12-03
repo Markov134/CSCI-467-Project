@@ -33,7 +33,8 @@
     "db:migrate:make": "TS_NODE_COMPILER_OPTIONS='{ \"module\": \"commonjs\" }' knex migrate:make",
     "vercel-build": "prisma generate && pnpm db:migrate && next build",
     "server": "node --env-file=.env server/index.js",
-    "db:init": "node --env-file=.env server/migrate.js"
+    "db:init": "node --env-file=.env server/migrate.js",
+    "db:seed": "node --env-file=.env server/seed.js"
   },
   "eslintConfig": {
     "extends": [
