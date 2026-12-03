@@ -22,6 +22,16 @@ const Choices = [
 function CustomerPage() {
     const navigate = useNavigate();
     const [bestSellers, setBestSellers] = useState([]);
+    const [userEmail, setUserEmail] = useState('');
+    const [hoverSignOut, setHoverSignOut] = useState(false);
+
+    useEffect(() => {
+        const saved = localStorage.getItem('seas_user');
+        if (saved) {
+            const user = JSON.parse(saved);
+            setUserEmail(user.email || user);
+        }
+    }, []);
 
     useEffect(() => {
         async function loadData() {
@@ -56,6 +66,12 @@ function CustomerPage() {
     function handleItemClick(part) {
         const name = part.description || part.number || '';
         navigate('/search?item=${encodeURIComponent(name)}');
+    }
+
+    function handleSignOut() {
+        localStorage.removeItem('seas_user');
+        setUserEmail('');
+        setHoverSignOut(false);
     }
 
     return (
@@ -138,11 +154,20 @@ function CustomerPage() {
 
                     <div className={styles.nav_right}>
                         <div>
-                            <Button
-                                as={Link}
-                                to="/signin" variant="outline-info">
-                                Sign in
-                            </Button>
+                            {userEmail ? (
+                                <Button
+                                    variant={hoverSignOut ? 'outline-danger' : 'outline-info'}
+                                    onMouseEnter={() => setHoverSignOut(true)}
+                                    onMouseLeave={() => setHoverSignOut(false)}
+                                    onClick={handleSignOut}
+                                >
+                                    {hoverSignOut ? 'Sign out' : userEmail}
+                                </Button>
+                            ) : (
+                                <Button as={Link} to="/signin" variant="outline-info">
+                                    Sign in
+                                </Button>
+                            )}
                         </div>
 
                         <div>
@@ -194,7 +219,7 @@ function CustomerPage() {
                             >
                                 <Card.Img
                                     variant="top"
-                                    src={part.pictureurl || part.pictureURL || '/transmission.png'}
+                                    src={part.pictureurl || part.pictureURL}
                                     style={{ height: '110px', objectFit: 'cover' }}
                                 />
                                 <Card.Body>
