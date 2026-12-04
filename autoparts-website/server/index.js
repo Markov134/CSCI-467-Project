@@ -15,6 +15,7 @@ const { promisify } = require('util');
 const express = require('express');
 const { pool } = require('./db');
 const legacy = require('./legacy');
+const legacyDb = require('./legacyDb');
 const { sendEmail, orderEmail } = require('./email');
 
 const scrypt = promisify(crypto.scrypt);
@@ -127,7 +128,8 @@ app.get('/api/parts', async (req, res) => {
     } else if (q) {
         parts = await legacy.searchParts(String(q));
     } else {
-        parts = await legacy.getAllParts();
+        // From our database copy of the legacy parts (see server/legacyDb.js).
+        parts = await legacyDb.getAllParts();
     }
     res.json(await withQuantities(parts));
 });
@@ -172,6 +174,55 @@ app.post('/api/credit-card/authorize', async (req, res) => {
 // POST /api/purchase-orders  { order_id, amount: "56.74", ... }
 app.post('/api/purchase-orders', async (req, res) => {
     res.json(await legacy.processPurchaseOrder(req.body));
+});
+
+// ---------------------------------------------------------------------------
+// Receiving desk: add a delivery to inventory.
+//
+// POST /api/inventory/receive  { part_number: 2, quantity: 12 }
+//
+// Adds to the stored quantity in the database itself, so two deliveries
+// received at the same time can't overwrite each other, and logs the
+// delivery in inventory_receipt. Both happen together or not at all.
+// ---------------------------------------------------------------------------
+app.post('/api/inventory/receive', async (req, res) => {
+    const partNumber = parsePositiveInt(req.body?.part_number);
+    const quantity = parsePositiveInt(req.body?.quantity);
+    if (!partNumber) return res.status(400).json({ message: 'part_number must be a positive integer.' });
+    if (!quantity) return res.status(400).json({ message: 'Quantity must be a whole number greater than 0.' });
+
+    await legacyDb.getPart(partNumber);
+
+    const client = await pool.connect();
+    try {
+        await client.query('BEGIN');
+        const { rows: [stock] } = await client.query(
+            `INSERT INTO inventory (part_number, quantity_on_hand) VALUES ($1, $2)
+             ON CONFLICT (part_number)
+             DO UPDATE SET quantity_on_hand = inventory.quantity_on_hand + EXCLUDED.quantity_on_hand,
+                           updated_at = now()
+             RETURNING part_number, quantity_on_hand`,
+            [partNumber, quantity]
+        );
+        const { rows: [receipt] } = await client.query(
+            `INSERT INTO inventory_receipt (part_number, quantity) VALUES ($1, $2)
+             RETURNING id, part_number, quantity, received_at`,
+            [partNumber, quantity]
+        );
+        await client.query('COMMIT');
+        res.status(201).json({
+            part_number: partNumber,
+            quantity_received: quantity,
+            previous_quantity: stock.quantity_on_hand - quantity,
+            quantity_on_hand: stock.quantity_on_hand,
+            receipt,
+        });
+    } catch (err) {
+        await client.query('ROLLBACK');
+        throw err;
+    } finally {
+        client.release();
+    }
 });
 
 // ---------------------------------------------------------------------------
