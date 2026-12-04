@@ -60,7 +60,7 @@ function Orders() {
                             <th>Items</th>
                             <th>Weight (lbs)</th>
                             {status === 'shipped' && <th>Shipped</th>}
-                            <th></th>
+                            {status === 'authorized' && <th></th>}
                         </tr>
                     </thead>
                     <tbody>
@@ -75,12 +75,14 @@ function Orders() {
                                 {status === 'shipped' && (
                                     <td>{new Date(order.shipped_at).toLocaleDateString()}</td>
                                 )}
-                                <td>
-                                    <SimpleButton
-                                        label="Packing List"
-                                        onClick={() => navigate(`/warehouse/workstation/printpacking?order=${order.id}`)}
-                                    />
-                                </td>
+                                {status === 'authorized' && (
+                                    <td>
+                                        <SimpleButton
+                                            label="Packing List"
+                                            onClick={() => navigate(`/warehouse/workstation/printpacking?order=${order.id}`)}
+                                        />
+                                    </td>
+                                )}
                             </tr>
                         ))}
                     </tbody>
