@@ -18,8 +18,6 @@ import LoginPage from './pages/login/LoginPage.js';
 import SignIn from './pages/customer/SignIn.js';
 import Orders from './pages/warehouse_tasks/Orders';
 import PackItem from './pages/warehouse_tasks/PackItem';
-import PrintPacking from './pages/warehouse_tasks/PrintPackingLists';
-import RequestItem from './pages/warehouse_tasks/RequestItems';
 import AddDelivery from './pages/warehouse/recievingdesk_tasks/AddDelivery';
 import styles from './Styles/Styles.module.css';
 
@@ -57,9 +55,7 @@ function App() {
             <Route path="/warehouse/workstation" element={<WorkstationPage />}>
               <Route index element={<Navigate to="orders" replace />} />
               <Route path="orders" element={<Orders />} />
-              <Route path="printpacking" element={<PrintPacking />} />
               <Route path="packitem" element={<PackItem />} />
-              <Route path="requestitems" element={<RequestItem />} />
             </Route>
           </Route>
         </Routes>
