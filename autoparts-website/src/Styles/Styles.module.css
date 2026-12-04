@@ -33,6 +33,12 @@
     margin-top: 20px;
 }
 
+.InfoBlock {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
 .questionList {
     display: flex;
     flex-direction: column;
