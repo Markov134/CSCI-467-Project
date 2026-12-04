@@ -90,3 +90,36 @@ nav {
 .search_bar {
     width: 400px;
 }
+/* Packing list (workstation): a white "sheet of paper" on screen */
+.packingList {
+    background: #FFFFFF;
+    color: #000000;
+    text-align: left;
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+/* When printing: hide the navbar and anything marked noPrint, and drop the
+   purple background and white text so the page prints black on white. */
+@media print {
+    nav,
+    .noPrint {
+        display: none !important;
+    }
+
+    .App,
+    .background {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+    }
+
+    .packingList {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+    }
+}

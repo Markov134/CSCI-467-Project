@@ -34,7 +34,8 @@
     "vercel-build": "prisma generate && pnpm db:migrate && next build",
     "server": "node --env-file=.env server/index.js",
     "db:init": "node --env-file=.env server/migrate.js",
-    "db:seed": "node --env-file=.env server/seed.js"
+    "db:seed": "node --env-file=.env server/seed.js",
+    "db:seed-orders": "node --env-file=.env server/seed-orders.js"
   },
   "eslintConfig": {
     "extends": [
