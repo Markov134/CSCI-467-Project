@@ -105,6 +105,15 @@ nav {
     display: none;
 }
 
+.notice {
+    background: #FFFFFF;
+    color: #000000;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
 @media print {
     nav,
     .noPrint {
