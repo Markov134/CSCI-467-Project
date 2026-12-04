@@ -101,10 +101,18 @@ nav {
     border-radius: 8px;
 }
 
+.printOnly {
+    display: none;
+}
+
 @media print {
     nav,
     .noPrint {
         display: none !important;
+    }
+
+    .printOnly {
+        display: block !important;
     }
 
     .App,

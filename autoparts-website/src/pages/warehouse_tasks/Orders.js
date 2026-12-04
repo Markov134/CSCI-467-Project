@@ -43,8 +43,6 @@ function Orders() {
                 <SimpleButton label="Shipped" onClick={() => setStatus('shipped')} />
             </div>
 
-            <h3>{status === 'authorized' ? 'Orders to pack' : 'Shipped orders'} ({orders.length})</h3>
-
             {loading && <p>Loading orders...</p>}
             {error && <p>Error: {error}</p>}
             {!loading && !error && orders.length === 0 && <p>No orders here.</p>}
@@ -78,8 +76,8 @@ function Orders() {
                                 {status === 'authorized' && (
                                     <td>
                                         <SimpleButton
-                                            label="Packing List"
-                                            onClick={() => navigate(`/warehouse/workstation/printpacking?order=${order.id}`)}
+                                            label="Pack"
+                                            onClick={() => navigate(`/warehouse/workstation/packitem?order=${order.id}`)}
                                         />
                                     </td>
                                 )}
