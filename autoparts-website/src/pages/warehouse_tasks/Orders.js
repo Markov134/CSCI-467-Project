@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { getTable } from '../../api';
 import SimpleButton from '../../components/SimpleButton';
 import styles from '../../Styles/Styles.module.css';
@@ -12,6 +12,7 @@ function Orders() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const navigate = useNavigate();
+    const shipped = useLocation().state?.shipped;
 
     useEffect(() => {
         setLoading(true);
@@ -37,6 +38,24 @@ function Orders() {
     return (
         <div>
             <h2>Orders</h2>
+
+            {shipped && (
+                <div className={styles.notice}>
+                    {shipped.emailError ? (
+                        <>Order #{shipped.orderId} shipped, but the shipping email could not be sent: {shipped.emailError}</>
+                    ) : (
+                        <>
+                            Order #{shipped.orderId} shipped. Shipping email sent to {shipped.email}.
+                            {shipped.previewUrl && (
+                                <>
+                                    {' '}
+                                    <a href={shipped.previewUrl} target="_blank" rel="noreferrer">View email</a>
+                                </>
+                            )}
+                        </>
+                    )}
+                </div>
+            )}
 
             <div className={styles.NavLinks}>
                 <SimpleButton label="To Pack" onClick={() => setStatus('authorized')} />

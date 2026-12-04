@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import Form from 'react-bootstrap/Form';
 import Table from 'react-bootstrap/Table';
-import { getTable, updateRows } from '../../api';
+import { getTable, updateRows, sendOrderEmail } from '../../api';
 import styles from '../../Styles/Styles.module.css';
 import FormFillQuestion from '../../components/FormFillQuestion';
 import SimpleButton from '../../components/SimpleButton';
@@ -78,7 +78,14 @@ function PackItem() {
                 status: 'shipped',
                 shipped_at: new Date().toISOString(),
             });
-            navigate('/warehouse/workstation/orders');
+            const shipped = { orderId: order.id, email: order.email };
+            try {
+                const result = await sendOrderEmail(order.id, 'shipped');
+                shipped.previewUrl = result.previewUrl;
+            } catch (emailErr) {
+                shipped.emailError = emailErr.message;
+            }
+            navigate('/warehouse/workstation/orders', { state: { shipped } });
         } catch (err) {
             setError(err.message);
         } finally {
