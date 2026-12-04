@@ -33,6 +33,7 @@ function CustomerPage() {
     const [bestSellers, setBestSellers] = useState([]);
     const [userEmail, setUserEmail] = useState('');
     const [hoverSignOut, setHoverSignOut] = useState(false);
+    const [searchTerm, setSearchTerm] = useState('');
     const [selectedState, setSelectedState] = useState(
         () => localStorage.getItem('seas_deliver_state') || 'Alabama'
     );
@@ -75,13 +76,13 @@ function CustomerPage() {
     function handleSearchKeyDown(e) {
         if (e.key === 'Enter') {
             e.preventDefault();
-            navigate('/search');
+            navigate(`/search?item=${encodeURIComponent(searchTerm.trim())}`);
         }
     }
 
     function handleItemClick(part) {
         const name = part.description || part.number || '';
-        navigate('/search?item=${encodeURIComponent(name)}');
+        navigate(`/search?item=${encodeURIComponent(name)}`);
     }
 
     function handleSignOut() {
@@ -168,7 +169,14 @@ function CustomerPage() {
                                 <option>Tools and Equipment</option>
                                 <option>Paint and Body</option>
                             </select>
-                            <input type="search" placeholder="Search Autoparts" className={styles.search_bar} onKeyDown={handleSearchKeyDown} />
+                            <input
+                                type="search"
+                                placeholder="Search Autoparts"
+                                className={styles.search_bar}
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                                onKeyDown={handleSearchKeyDown}
+                            />
                         </div>
                     </div>
 
