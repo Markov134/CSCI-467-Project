@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import styles from '../../Styles/Styles.module.css';
 import Card from 'react-bootstrap/Card';
-import CardGroup from 'react-bootstrap/CardGroup';
 import Col from 'react-bootstrap/Col';
 import Row from 'react-bootstrap/Row';
 import Button from 'react-bootstrap/Button';
@@ -185,7 +184,7 @@ function CustomerPage() {
                             <Button
                                 as={Link}
                                 to="/returnorder" variant="outline-primary">
-                                Return and Orders
+                                Orders
                             </Button>
                         </div>
                         <div>
