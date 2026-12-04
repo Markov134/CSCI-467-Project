@@ -180,16 +180,22 @@ function Checkout() {
                 }
             }
 
+            const trimmedYear = year.trim();
+            const fullYear = trimmedYear.length === 2 ? `20${trimmedYear}` : trimmedYear;
+
             const auth = await authorizeCreditCard({
-                name: cardholder.trim(),
-                cc: cardNumber.replace(/\s+/g, ''),
-                exp: `${month.trim().padStart(2, '0')}/${year.trim()}`,
-                cvv: securityCode.trim(),
+                card_number: cardNumber.replace(/[\s-]+/g, ''),
+                expiration_date: `${fullYear}-${month.trim().padStart(2, '0')}`,
                 amount: total.toFixed(2),
             });
 
             if (auth.errors || auth.error) {
                 setError(auth.errors || auth.error);
+                return;
+            }
+
+            if (auth.authorized === false) {
+                setError(auth.reason || 'Credit card was declined.');
                 return;
             }
 
@@ -317,10 +323,11 @@ function Checkout() {
                                 type="text"
                                 id="formCardNumber"
                                 name="cardNumber"
-                                placeholder="Card #"
+                                placeholder="4111 1111 1111 1111"
                                 value={cardNumber}
                                 onChange={(e) => setCardNumber(e.target.value)}
                                 required
+                                helpText="Test cards: 4111111111111111 (approve) or 4000000000000002 (decline)"
                             />
                             <div className="d-flex gap-2">
                                 <FormFillQuestion
