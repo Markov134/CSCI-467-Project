@@ -1,3 +1,13 @@
+/* AI USAGE DISCLAIMER
+ * For the following stuff I generated with AI it only used it for error handling and to set up the api calling.
+ * 
+ * Citation: AI-Generated Code
+ * Tool: Google anti-gravity
+ * Date: 12/3/2026
+ * Prompt: Help me set up the checkout page for api calling and error handling.
+ * Code Usage: Because our database was not set up until around december 2-3 which is extremely late into the semester and there was not enough time to learn how to do integration and error handling from scratch before the deadline. AI was used to speed up this process so we can so we can make the system work.
+ */
+
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Alert from 'react-bootstrap/Alert';
@@ -433,6 +443,7 @@ function Checkout() {
                             <p className="fw-bold">Total Price: ${total.toFixed(2)}</p>
                         </div>
                     </Col>
+                    <Button as={Link} to="/customer" variant="info">Back to customer page</Button>
                 </Row>
             </Container>
         </div>
