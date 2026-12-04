@@ -75,7 +75,7 @@ function AddDelivery() {
 
     return (
         <div className={styles.background}>
-            <BackButton to="/warehouse/receivingdesk" />
+            <BackButton to="/warehouse" />
             <h1>Add a Delivery</h1>
 
             {message && <div className={styles.notice}>{message}</div>}

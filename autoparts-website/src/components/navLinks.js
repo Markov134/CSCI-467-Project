@@ -17,6 +17,7 @@ export const adminLinks = [
 
 export const warehouseLinks = [
     { label: 'Warehouse', to: '/warehouse' },
+    { label: 'Inventory', to: '/warehouse/inventory' },
     { label: 'Receiving Desk', to: '/warehouse/receivingdesk' },
     { label: 'Workstation', to: '/warehouse/workstation' },
 ]
