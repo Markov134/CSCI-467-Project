@@ -10,7 +10,6 @@ import ReturnsOrders from './pages/customer/ReturnsOrders';
 import About from './pages/home/About';
 import Cart from './pages/customer/Cart';
 import WarehousePage from './pages/warehouse/WarehousePage';
-import ReceivingDeskPage from './pages/warehouse/ReceivingDeskPage';
 import Checkout from './pages/customer/Checkout';
 import WorkstationPage from './pages/warehouse/WorkstationPage';
 import HomePage from './pages/home/HomePage.js';
@@ -19,6 +18,7 @@ import SignIn from './pages/customer/SignIn.js';
 import Orders from './pages/warehouse_tasks/Orders';
 import PackItem from './pages/warehouse_tasks/PackItem';
 import AddDelivery from './pages/warehouse/recievingdesk_tasks/AddDelivery';
+import Inventory from './pages/warehouse/Inventory';
 import styles from './Styles/Styles.module.css';
 
 function App() {
@@ -50,8 +50,9 @@ function App() {
 
           <Route element={<Layout links={warehouseLinks} />}>
             <Route path="/warehouse" element={<WarehousePage />} />
-            <Route path="/warehouse/receivingdesk" element={<ReceivingDeskPage />} />
-            <Route path="/warehouse/receivingdesk/adddelivery" element={<AddDelivery />} />
+            <Route path="/warehouse/inventory" element={<Inventory />} />
+            <Route path="/warehouse/receivingdesk" element={<AddDelivery />} />
+            <Route path="/warehouse/receivingdesk/adddelivery" element={<Navigate to="/warehouse/receivingdesk" replace />} />
             <Route path="/warehouse/workstation" element={<WorkstationPage />}>
               <Route index element={<Navigate to="orders" replace />} />
               <Route path="orders" element={<Orders />} />
