@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import SimpleButton from '../../components/SimpleButton';
 import Form from 'react-bootstrap/Form';
 import FormFillQuestion from '../../components/FormFillQuestion';
@@ -8,6 +8,7 @@ import Button from 'react-bootstrap/Button';
 
 function SignIn() {
     const navigate = useNavigate();
+    const location = useLocation();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [rememberMe, setRememberMe] = useState(false);
@@ -44,7 +45,7 @@ function SignIn() {
             const userObj = data.user || { email: email.trim() };
             localStorage.setItem('seas_user', JSON.stringify(userObj));
 
-            navigate('/customer');
+            navigate(location.state?.from || '/customer');
         } catch {
             setError('Could not reach the server. Try again.');
         } finally {
