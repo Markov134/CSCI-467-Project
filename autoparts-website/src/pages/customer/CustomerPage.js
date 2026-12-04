@@ -1,3 +1,13 @@
+/* AI USAGE DISCLAIMER
+ * For the following stuff I generated with AI it only used it for error handling and to set up the api calling.
+ * 
+ * Citation: AI-Generated Code
+ * Tool: Google Gemini
+ * Date: 12/2/2026
+ * Prompt: Help me set up customer page for functionality.
+ * Code Usage: Because our database was not set up until around december 2-3 which is extremely late into the semester and there was not enough time to learn how to do integration and error handling from scratch before the deadline. AI was used to speed up this process so we can so we can make the system work.
+ */
+
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import styles from '../../Styles/Styles.module.css';

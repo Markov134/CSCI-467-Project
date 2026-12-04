@@ -1,5 +1,15 @@
+/* AI USAGE DISCLAIMER
+ * For the following stuff I generated with AI I only used it for error handling and to set up the api calling.
+ * 
+ * Citation: AI-Generated Code
+ * Tool: Google Gemini
+ * Date: 12/2/2026
+ * Prompt: Help me set up the cart page for functionality.
+ * Code Usage: Because our database was not set up until around december 2-3 which is extremely late into the semester and there was not enough time to learn how to do integration and error handling from scratch before the deadline. AI was used to speed up this process so we can so we can make the system work.
+ */
+
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import styles from '../../Styles/Styles.module.css';
 import ListGroup from 'react-bootstrap/ListGroup';
 import Card from 'react-bootstrap/Card';
@@ -130,6 +140,9 @@ function Cart() {
                             </Button>
                         </Card.Body>
                     )}
+                    <Card.Body>
+                        <Button as={Link} to="/customer" variant="info">Back to customer page</Button>
+                    </Card.Body>
                 </Card>
             </footer>
         </div>
