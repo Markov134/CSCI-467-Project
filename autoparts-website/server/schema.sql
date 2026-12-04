@@ -7,6 +7,36 @@
 --
 -- Safe to run more than once: `npm run db:init`.
 
+/* AI USAGE DISCLAIMER
+ * Citation: AI-Generated Code
+ * Tool: Claude
+ * Date: 12/4/2026
+ * Prompt: Can you help me add this legacy data into the database?
+ * Code Usage: The legacy API server was down, so we needed tables in our own database to
+ * hold a copy of the legacy customers and parts. This covers only the legacy_customer and
+ * legacy_part tables below, which server/import-legacy.js fills from server/legacy-data.sql.
+ */
+-- ---------------------------------------------------------------------------
+-- Copy of the legacy database (customers and parts), imported from
+-- server/legacy-data.sql with `npm run db:import-legacy`. Same rows and
+-- columns as the legacy tables; pictureURL is named picture_url here.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS legacy_customer (
+    id      INTEGER PRIMARY KEY,
+    name    VARCHAR(50),
+    city    VARCHAR(50),
+    street  VARCHAR(50),
+    contact VARCHAR(50)
+);
+
+CREATE TABLE IF NOT EXISTS legacy_part (
+    number      INTEGER PRIMARY KEY,
+    description VARCHAR(50),
+    price       NUMERIC(8, 2),
+    weight      NUMERIC(4, 2) NOT NULL DEFAULT 2.00,
+    picture_url VARCHAR(50) NOT NULL DEFAULT 'http://blitz.cs.niu.edu/pics/any.jpg'
+);
+
 -- ---------------------------------------------------------------------------
 -- Website accounts (Register / Sign In pages).
 -- role decides which interface someone may use.
