@@ -21,6 +21,13 @@ function stockStatus(quantity) {
     return 'in';
 }
 
+const STATUS_ORDER = { out: 0, low: 1, in: 2 };
+
+function byStatus(a, b) {
+    const statusDiff = STATUS_ORDER[stockStatus(a.quantity)] - STATUS_ORDER[stockStatus(b.quantity)];
+    return statusDiff || a.number - b.number;
+}
+
 async function fetchInventory() {
     try {
         const parts = await getParts();
@@ -145,7 +152,9 @@ function Inventory() {
         }
     }
 
-    const shown = filter === 'all' ? rows : rows.filter((row) => stockStatus(row.quantity) === filter);
+    const shown = rows
+        .filter((row) => filter === 'all' || stockStatus(row.quantity) === filter)
+        .sort(byStatus);
 
     return (
         <div className={styles.background}>
