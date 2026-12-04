@@ -1,12 +1,11 @@
 import './App.css';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import { homeLinks, customerLinks, adminLinks, warehouseLinks } from './components/navLinks';
 import CustomerPage from './pages/customer/CustomerPage';
 import Search from './pages/customer/Search';
 import Register from './pages/customer/Register';
 import AdminPage from './pages/admin/AdminPage';
-import OrderPage from './pages/admin/OrderPage';
 import ReturnsOrders from './pages/customer/ReturnsOrders';
 import About from './pages/home/About';
 import Cart from './pages/customer/Cart';
@@ -17,6 +16,7 @@ import WorkstationPage from './pages/warehouse/WorkstationPage';
 import HomePage from './pages/home/HomePage.js';
 import LoginPage from './pages/login/LoginPage.js';
 import SignIn from './pages/customer/SignIn.js';
+import Orders from './pages/warehouse_tasks/Orders';
 import PackItem from './pages/warehouse_tasks/PackItem';
 import PrintPacking from './pages/warehouse_tasks/PrintPackingLists';
 import RequestItem from './pages/warehouse_tasks/RequestItems';
@@ -54,11 +54,13 @@ function App() {
             <Route path="/warehouse" element={<WarehousePage />} />
             <Route path="/warehouse/receivingdesk" element={<ReceivingDeskPage />} />
             <Route path="/warehouse/receivingdesk/adddelivery" element={<AddDelivery />} />
-            <Route path="/warehouse/workstation" element={<WorkstationPage />} />
-            <Route path="/warehouse/workstation/orders" element={<OrderPage />} />
-            <Route path="/warehouse/workstation/packitem" element={<PackItem />} />
-            <Route path="/warehouse/workstation/printpacking" element={<PrintPacking />} />
-            <Route path="/warehouse/workstation/requestitems" element={<RequestItem />} />
+            <Route path="/warehouse/workstation" element={<WorkstationPage />}>
+              <Route index element={<Navigate to="orders" replace />} />
+              <Route path="orders" element={<Orders />} />
+              <Route path="printpacking" element={<PrintPacking />} />
+              <Route path="packitem" element={<PackItem />} />
+              <Route path="requestitems" element={<RequestItem />} />
+            </Route>
           </Route>
         </Routes>
       </div>

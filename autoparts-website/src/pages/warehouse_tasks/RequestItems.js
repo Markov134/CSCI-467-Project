@@ -5,8 +5,8 @@ import SimpleButton from '../../components/SimpleButton'
 
 function RequestItem() {
     return (
-        <div className={styles.background}>
-            <h1>Request Items from the Warehouse</h1>
+        <div>
+            <h2>Request Items from the Warehouse</h2>
 
             <div className={styles.questionList}>
                 <FormFillQuestion 
