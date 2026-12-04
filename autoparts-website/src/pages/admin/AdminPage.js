@@ -16,6 +16,9 @@ function AdminPage() {
     const [ordersError, setOrdersError] = useState("");
     const [ordersLoaded, setOrdersLoaded] = useState(false);
 
+    const [sortColumn, setSortColumn] = useState("id");
+    const [sortDirection, setSortDirection] = useState("asc");
+
     const loadBrackets = () => {
         setLoading(true);
         setError("");
@@ -63,6 +66,41 @@ function AdminPage() {
             })
             .finally(() => setOrdersLoading(false));
     };
+
+    const handleSort = (column) => {
+        if (sortColumn === column) {
+            setSortDirection(prev => (prev === "asc" ? "desc" : "asc"));
+        } else {
+            setSortColumn(column);
+            setSortDirection("asc");
+        }
+    };
+
+    const sortIndicator = (column) => {
+        if (sortColumn !== column) return "";
+        return sortDirection === "asc" ? " ▲" : " ▼";
+    };
+
+    const sortedOrders = [...orders].sort((a, b) => {
+        const numericCols = ["id", "total_weight", "subtotal", "shipping_charge", "total"];
+        let cmp = 0;
+
+        if (numericCols.includes(sortColumn)) {
+            cmp = Number(a[sortColumn]) - Number(b[sortColumn]);
+        } else if (sortColumn === "ordered_at") {
+            cmp = new Date(a.ordered_at) - new Date(b.ordered_at);
+        } else if (sortColumn === "address") {
+            const addrA = `${a.city} ${a.state} ${a.street} ${a.zip}`;
+            const addrB = `${b.city} ${b.state} ${b.street} ${b.zip}`;
+            cmp = addrA.localeCompare(addrB);
+        } else {
+            cmp = String(a[sortColumn] ?? "").localeCompare(String(b[sortColumn] ?? ""));
+        }
+
+        return sortDirection === "asc" ? cmp : -cmp;
+    });
+
+    const headerStyle = { cursor: 'pointer', userSelect: 'none', whiteSpace: 'nowrap' };
 
     return (
         <div className={styles.background}>
@@ -125,27 +163,47 @@ function AdminPage() {
                 {ordersError && <p style={{ color: '#ffb3b3', marginTop: '12px' }}>{ordersError}</p>}
 
                 {ordersLoaded && orders.length === 0 && (
-                    <p style={{ marginTop: '12px' }}>No orders found.</p>
+                    <p style={{ marginTop: '12px' }}>No orders found in the database.</p>
                 )}
 
                 {orders.length > 0 && (
-                    <Table striped bordered hover variant="dark" responsive className="mt-3">
+                    <Table striped bordered hover variant="dark" responsive className="mt-3 text-start">
                         <thead>
                             <tr>
-                                <th>Order #</th>
-                                <th>Date</th>
-                                <th>Customer</th>
-                                <th>Address</th>
-                                <th>Weight</th>
-                                <th>Subtotal</th>
-                                <th>Shipping</th>
-                                <th>Total</th>
-                                <th>Auth #</th>
-                                <th>Status</th>
+                                <th style={headerStyle} onClick={() => handleSort("id")}>
+                                    Order #{sortIndicator("id")}
+                                </th>
+                                <th style={headerStyle} onClick={() => handleSort("ordered_at")}>
+                                    Date{sortIndicator("ordered_at")}
+                                </th>
+                                <th style={headerStyle} onClick={() => handleSort("customer_name")}>
+                                    Customer{sortIndicator("customer_name")}
+                                </th>
+                                <th style={headerStyle} onClick={() => handleSort("address")}>
+                                    Address{sortIndicator("address")}
+                                </th>
+                                <th style={headerStyle} onClick={() => handleSort("total_weight")}>
+                                    Weight{sortIndicator("total_weight")}
+                                </th>
+                                <th style={headerStyle} onClick={() => handleSort("subtotal")}>
+                                    Subtotal{sortIndicator("subtotal")}
+                                </th>
+                                <th style={headerStyle} onClick={() => handleSort("shipping_charge")}>
+                                    Shipping{sortIndicator("shipping_charge")}
+                                </th>
+                                <th style={headerStyle} onClick={() => handleSort("total")}>
+                                    Total{sortIndicator("total")}
+                                </th>
+                                <th style={headerStyle} onClick={() => handleSort("authorization_number")}>
+                                    Auth #{sortIndicator("authorization_number")}
+                                </th>
+                                <th style={headerStyle} onClick={() => handleSort("status")}>
+                                    Status{sortIndicator("status")}
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
-                            {orders.map((o) => (
+                            {sortedOrders.map((o) => (
                                 <tr key={o.id}>
                                     <td>{o.id}</td>
                                     <td>{new Date(o.ordered_at).toLocaleDateString()}</td>
