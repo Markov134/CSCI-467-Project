@@ -64,6 +64,13 @@ export function processPurchaseOrder(details) {
     return post('/api/purchase-orders', details);
 }
 
+// Order emails: type is 'confirmation' (after checkout) or 'shipped'.
+// Returns { sent: true, previewUrl } where previewUrl links to the test
+// inbox copy while no real email account is set up.
+export function sendOrderEmail(orderId, type) {
+    return post(`/api/orders/${orderId}/email`, { type });
+}
+
 // Neon database (read): rows from one of our tables.
 // Tables: inventory, inventory_receipt, shipping_bracket, customer_order,
 //         order_item, app_user

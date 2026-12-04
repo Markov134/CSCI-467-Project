@@ -15,6 +15,7 @@ const { promisify } = require('util');
 const express = require('express');
 const { pool } = require('./db');
 const legacy = require('./legacy');
+const { sendEmail, orderEmail } = require('./email');
 
 const scrypt = promisify(crypto.scrypt);
 const app = express();
@@ -171,6 +172,50 @@ app.post('/api/credit-card/authorize', async (req, res) => {
 // POST /api/purchase-orders  { order_id, amount: "56.74", ... }
 app.post('/api/purchase-orders', async (req, res) => {
     res.json(await legacy.processPurchaseOrder(req.body));
+});
+
+// ---------------------------------------------------------------------------
+// Order emails. The server builds the email from the saved order, so this
+// can't be used to send any other message or to any other address.
+//
+// POST /api/orders/3/email  { type: "confirmation" }  after checkout
+// POST /api/orders/3/email  { type: "shipped" }       after the order ships
+// ---------------------------------------------------------------------------
+const EMAIL_COLUMNS = {
+    confirmation: 'confirmation_emailed_at',
+    shipped: 'shipped_emailed_at',
+};
+
+app.post('/api/orders/:id/email', async (req, res) => {
+    const id = parsePositiveInt(req.params.id);
+    if (!id) return res.status(400).json({ message: 'Order id must be a positive integer.' });
+
+    const type = req.body?.type;
+    const column = EMAIL_COLUMNS[type];
+    if (!column) return res.status(400).json({ message: 'type must be "confirmation" or "shipped".' });
+
+    const { rows: [order] } = await pool.query('SELECT * FROM customer_order WHERE id = $1', [id]);
+    if (!order) return res.status(404).json({ message: `Order #${id} was not found.` });
+    if (type === 'shipped' && order.status !== 'shipped') {
+        return res.status(400).json({ message: `Order #${id} has not shipped yet.` });
+    }
+
+    const { rows: items } = await pool.query(
+        'SELECT description, quantity, unit_price FROM order_item WHERE order_id = $1 ORDER BY part_number',
+        [id]
+    );
+
+    const { subject, text } = orderEmail(type, order, items);
+    let previewUrl;
+    try {
+        previewUrl = await sendEmail(order.email, subject, text);
+    } catch (err) {
+        console.error(err);
+        return res.status(502).json({ message: 'The email could not be sent.' });
+    }
+
+    await pool.query(`UPDATE customer_order SET ${column} = now() WHERE id = $1`, [id]);
+    res.json({ sent: true, previewUrl });
 });
 
 // ---------------------------------------------------------------------------
