@@ -24,6 +24,13 @@ function CustomerPage() {
     const [bestSellers, setBestSellers] = useState([]);
     const [userEmail, setUserEmail] = useState('');
     const [hoverSignOut, setHoverSignOut] = useState(false);
+    const [selectedState, setSelectedState] = useState(
+        () => localStorage.getItem('seas_deliver_state') || 'Alabama'
+    );
+
+    useEffect(() => {
+        localStorage.setItem('seas_deliver_state', selectedState);
+    }, [selectedState]);
 
     useEffect(() => {
         const saved = localStorage.getItem('seas_user');
@@ -84,7 +91,10 @@ function CustomerPage() {
                         </div>
                         <div>
                             <p>Deliver to</p>
-                            <select>
+                            <select
+                                value={selectedState}
+                                onChange={(e) => setSelectedState(e.target.value)}
+                            >
                                 <option>Alabama</option>
                                 <option>Alaska</option>
                                 <option>Arizona</option>
@@ -112,6 +122,7 @@ function CustomerPage() {
                                 <option>Missouri</option>
                                 <option>Montana</option>
                                 <option>Nebraska</option>
+                                <option>Nevada</option>
                                 <option>New Hampshire</option>
                                 <option>New Jersey</option>
                                 <option>New Mexico</option>
@@ -124,14 +135,14 @@ function CustomerPage() {
                                 <option>Pennsylvania</option>
                                 <option>Rhode Island</option>
                                 <option>South Carolina</option>
-                                <option>South Dekota</option>
+                                <option>South Dakota</option>
                                 <option>Tennessee</option>
                                 <option>Texas</option>
                                 <option>Utah</option>
                                 <option>Vermont</option>
-                                <option>Virgina</option>
+                                <option>Virginia</option>
                                 <option>Washington</option>
-                                <option>West Virgina</option>
+                                <option>West Virginia</option>
                                 <option>Wisconsin</option>
                                 <option>Wyoming</option>
                             </select>

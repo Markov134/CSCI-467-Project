@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import styles from '../../Styles/Styles.module.css';
 import ListGroup from 'react-bootstrap/ListGroup';
 import Card from 'react-bootstrap/Card';
@@ -7,6 +7,7 @@ import Button from 'react-bootstrap/Button';
 import { getParts } from '../../api';
 
 function Cart() {
+    const navigate = useNavigate();
     const [cart, setCart] = useState([]);
 
     useEffect(() => {
@@ -14,27 +15,31 @@ function Cart() {
         setCart(saved);
 
         async function syncCatalog() {
-            const partsData = await getParts();
-            if (!Array.isArray(partsData) || saved.length === 0) return;
+            try {
+                const partsData = await getParts();
+                if (!Array.isArray(partsData) || saved.length === 0) return;
 
-            const updated = saved.map((item) => {
-                const latest = partsData.find((p) => p.number === item.number);
-                if (!latest) return item;
+                const updated = saved.map((item) => {
+                    const latest = partsData.find((p) => p.number === item.number);
+                    if (!latest) return item;
 
-                const latestStock = Number(latest.quantity ?? item.stock ?? 0);
-                return {
-                    ...item,
-                    description: item.description,
-                    price: Number(item.price),
-                    weight: Number(item.weight),
-                    pictureURL: latest.pictureurl || latest.pictureURL || item.pictureURL,
-                    stock: latestStock,
-                    quantity: latestStock > 0 ? Math.min(item.quantity, latestStock) : 0,
-                };
-            });
+                    const latestStock = Number(latest.quantity ?? item.stock ?? 0);
+                    return {
+                        ...item,
+                        description: latest.description || item.description,
+                        price: Number(latest.price ?? item.price),
+                        weight: Number(latest.weight ?? item.weight),
+                        pictureURL: latest.pictureurl || latest.pictureURL || item.pictureURL,
+                        stock: latestStock,
+                        quantity: latestStock > 0 ? Math.min(item.quantity, latestStock) : 0,
+                    };
+                });
 
-            setCart(updated);
-            localStorage.setItem('seas_cart', JSON.stringify(updated));
+                setCart(updated);
+                localStorage.setItem('seas_cart', JSON.stringify(updated));
+            } catch (err) {
+                console.error('Failed to sync cart with catalog:', err);
+            }
         }
 
         syncCatalog();
@@ -55,6 +60,17 @@ function Cart() {
         (sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 0),
         0
     );
+    const hasZeroQuantity = cart.some((item) => Number(item.quantity || 0) <= 0);
+
+    function handleCheckout() {
+        if (cart.length === 0 || hasZeroQuantity) return;
+        const savedUser = localStorage.getItem('seas_user');
+        if (!savedUser) {
+            navigate('/signin', { state: { from: '/checkout' } });
+            return;
+        }
+        navigate('/checkout');
+    }
 
     return (
         <div className={styles.background}>
@@ -79,8 +95,11 @@ function Cart() {
                                 </ListGroup.Item>
                                 <ListGroup.Item className="flex-grow-1">
                                     <p>{item.description}</p>
-                                    <p>Price: ${Number(item.price)}</p>
+                                    <p>Price: ${Number(item.price).toFixed(2)}</p>
                                     <p>Quantity: {item.quantity}</p>
+                                    {Number(item.quantity) <= 0 && (
+                                        <p className="text-danger mb-0">Out of stock — remove to checkout</p>
+                                    )}
                                 </ListGroup.Item>
                                 <ListGroup.Item className="d-flex align-items-center flex-nowrap">
                                     <Button variant="danger" onClick={() => handleRemove(item.number)}>Remove</Button>
@@ -94,16 +113,21 @@ function Cart() {
             <footer>
                 <Card>
                     <Card.Body><big>Total Items: {totalItems}</big></Card.Body>
-                    <Card.Body><big>Price: ${totalPrice}</big></Card.Body>
+                    <Card.Body><big>Price: ${totalPrice.toFixed(2)}</big></Card.Body>
                     {cart.length > 0 && (
                         <Card.Body>
-                            <Button variant="primary"
-                                as={Link}
-                                to={"/checkout"}
+                            {hasZeroQuantity && (
+                                <p className="text-danger">
+                                    Remove any out-of-stock items (quantity 0) before checking out.
+                                </p>
+                            )}
+                            <Button
+                                variant="primary"
+                                disabled={hasZeroQuantity}
+                                onClick={handleCheckout}
                             >
                                 Proceed To Checkout
                             </Button>
-
                         </Card.Body>
                     )}
                 </Card>
