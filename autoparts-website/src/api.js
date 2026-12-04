@@ -64,6 +64,12 @@ export function processPurchaseOrder(details) {
     return post('/api/purchase-orders', details);
 }
 
+// Receiving desk: add a delivery of one part to inventory.
+// Returns { part_number, quantity_received, previous_quantity, quantity_on_hand, receipt }.
+export function receiveDelivery(partNumber, quantity) {
+    return post('/api/inventory/receive', { part_number: partNumber, quantity });
+}
+
 // Order emails: type is 'confirmation' (after checkout) or 'shipped'.
 // Returns { sent: true, previewUrl } where previewUrl links to the test
 // inbox copy while no real email account is set up.
