@@ -90,7 +90,7 @@ nav {
 .search_bar {
     width: 400px;
 }
-/* Packing list (workstation): a white "sheet of paper" on screen */
+
 .packingList {
     background: #FFFFFF;
     color: #000000;
@@ -101,8 +101,6 @@ nav {
     border-radius: 8px;
 }
 
-/* When printing: hide the navbar and anything marked noPrint, and drop the
-   purple background and white text so the page prints black on white. */
 @media print {
     nav,
     .noPrint {
