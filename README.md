@@ -20,7 +20,7 @@ Developed by **Team SEAS**, this web app lets customers search for auto parts, c
 ## 🛠️ Technologies Used
 
 - **Frontend:** React, React-Bootstrap, HTML, CSS, JavaScript
-- **Backend & Database:** PostgreSQL, Neon, Nodemailer (used with Ethereal Email)
+- **Backend & Database:** PostgreSQL, Neon, Nodemailer (used with Ethereal Email), Excel
 
 ## 👥 Team SEAS & Roles
 
@@ -29,3 +29,32 @@ Developed by **Team SEAS**, this web app lets customers search for auto parts, c
 - **Stephan Markovski:** Front-end
 - **Amalia Cortez:** Back-end
 - **Sebastian Santellanes:** Back-end
+
+## 📸 Screenshots
+
+### Core Views
+
+![Customer Storefront](screenshots/frontpage.png)
+*Customer storefront for browsing and searching auto parts.*
+
+![Checkout and Payment Authorization](screenshots/checkout.png)
+*Order checkout flow that generates a payment authorization number.*
+
+![Warehouse Workstation](screenshots/work-orders.png)
+*Workstation view for printing orders, packing items, and generating invoices and shipping labels.*
+
+![Warehouse Receiving Desk and Admin](screenshots/adminpage.png)
+*Receiving and administrative workflows for updating stock and managing shipping fees.*
+
+<details>
+<summary>More Screenshots (Additional Views)</summary>
+
+![Search Page](screenshots/search-page.png)
+![Stock Status](screenshots/inventory.png)
+![Order Confirmation](screenshots/orders.png)
+![Add A Delivery](screenshots/delivery.png)
+![Inventory Quantity Update](screenshots/add-inventory.png)
+![Shopping Cart](screenshots/cart.png)
+
+
+</details>
