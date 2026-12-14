@@ -1,5 +1,7 @@
 # Auto Parts E-Commerce Web Application (CSCI-467)
 
+This was a project made for our Intro to Software Engineering class.
+
 ## 🧠 Project Overview
 
 Developed by **Team SEAS**, this web app lets customers search for auto parts, check real-time stock, and place orders online. Because the original legacy system had no way to track inventory, we built live stock updates right in, along with four separate interfaces for customers and staff:
@@ -34,17 +36,39 @@ Developed by **Team SEAS**, this web app lets customers search for auto parts, c
 
 ### Core Views
 
+
+<details>
+<summary>Click to view Customer Storefront</summary>
+  
 ![Customer Storefront](autoparts-website/public/screenshots/frontpage.png)
 *Customer storefront for browsing and searching auto parts.*
 
+</details>
+
+<details>
+<summary>Click to view Checkout and Payment Authorization</summary>
+  
 ![Checkout and Payment Authorization](autoparts-website/public/screenshots/checkout.png)
 *Order checkout flow that generates a payment authorization number.*
 
+</details>
+
+<details>
+<summary>Click to view Warehouse Workstation</summary>
+  
 ![Warehouse Workstation](autoparts-website/public/screenshots/work-orders.png)
 *Workstation view for printing orders, packing items, and generating invoices and shipping labels.*
 
+</details>
+
+
+<details>
+<summary>Click to view Warehouse Receiving Desk and Admin</summary>
+  
 ![Warehouse Receiving Desk and Admin](autoparts-website/public/screenshots/adminpage.png)
 *Receiving and administrative workflows for updating stock and managing shipping fees.*
+
+</details>
 
 <details>
 <summary>More Screenshots (Additional Views)</summary>
