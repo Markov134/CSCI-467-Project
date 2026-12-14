@@ -1,6 +1,31 @@
-i. Team name: SEAS\
-ii. Team members: Stephan Markovski, Amalia Cortez, Sebastian Santellanes, Eli Parish\
-iii. Assigned project: Product System\
-iv. Brief project description: Build a system that helps customers on the internet pay and place orders online. It is an auto parts website that has 4 different interfaces (credit card authorization, warehouse management, warehouse front desk receiving, and administrative).\
-v. initial project goals: We will want to create a database that displays what products are available and out of stock (note: legacy does not contain inventory information). Creating a payment system that once the user pays creates a authorization number. A second display that is for the workers in the workstation to print completed orders, retrieve items, package up, invoice and shipping label. A third display at the receiving desk to tell when items are delivered they are added to inventory, and can be identified by part number/description, and their quantity is on hand is updated. And lastly an administrative display that allows to set the shipping and handling charges as well as view all orders.\
-vi. Team member roles: Eli Parish - Front-end, Amalia Cortez - Back-end, Stephan Markovski - Front-end, Sebastian Santellanes - Back-end
+# Auto Parts E-Commerce Web Application (CSCI-467)
+
+## 🧠 Project Overview
+
+Developed by **Team SEAS**, this web app lets customers search for auto parts, check real-time stock, and place orders online. Because the original legacy system had no way to track inventory, we built live stock updates right in, along with four separate interfaces for customers and staff:
+
+1. **Customer & Credit Card Authorization:** Search parts, view stock status, check out online, and generate a payment authorization number.
+2. **Warehouse Workstation:** View and print completed orders, pick and pack items, and generate invoices and shipping labels.
+3. **Warehouse Receiving Desk:** Log incoming deliveries by part number or description and update on-hand inventory quantities.
+4. **Administrative Interface:** View all orders and configure shipping and handling charges.
+
+## 🎯 Initial Project Goals
+
+- Build a database tracking available and out-of-stock parts (addressing missing inventory data in the legacy system).
+- Implement payment processing that issues an authorization number upon successful payment.
+- Provide a warehouse workstation view for printing orders, picking/packing items, and generating invoices and shipping labels.
+- Provide a receiving desk interface to identify delivered parts by number or description and increment quantity on hand.
+- Provide an admin view to inspect all orders and manage shipping and handling fees.
+  
+## 🛠️ Technologies Used
+
+- **Frontend:** React, React-Bootstrap, HTML, CSS, JavaScript
+- **Backend & Database:** PostgreSQL, Neon, Nodemailer (used with Ethereal Email)
+
+## 👥 Team SEAS & Roles
+
+- **Assigned Project:** Product System
+- **Eli Parish:** Front-end
+- **Stephan Markovski:** Front-end
+- **Amalia Cortez:** Back-end
+- **Sebastian Santellanes:** Back-end
