@@ -34,27 +34,27 @@ Developed by **Team SEAS**, this web app lets customers search for auto parts, c
 
 ### Core Views
 
-![Customer Storefront](screenshots/frontpage.png)
+![Customer Storefront](public/screenshots/frontpage.png)
 *Customer storefront for browsing and searching auto parts.*
 
-![Checkout and Payment Authorization](screenshots/checkout.png)
+![Checkout and Payment Authorization](public/screenshots/checkout.png)
 *Order checkout flow that generates a payment authorization number.*
 
-![Warehouse Workstation](screenshots/work-orders.png)
+![Warehouse Workstation](public/screenshots/work-orders.png)
 *Workstation view for printing orders, packing items, and generating invoices and shipping labels.*
 
-![Warehouse Receiving Desk and Admin](screenshots/adminpage.png)
+![Warehouse Receiving Desk and Admin](public/screenshots/adminpage.png)
 *Receiving and administrative workflows for updating stock and managing shipping fees.*
 
 <details>
 <summary>More Screenshots (Additional Views)</summary>
 
-![Search Page](screenshots/search-page.png)
-![Stock Status](screenshots/inventory.png)
-![Order Confirmation](screenshots/orders.png)
-![Add A Delivery](screenshots/delivery.png)
-![Inventory Quantity Update](screenshots/add-inventory.png)
-![Shopping Cart](screenshots/cart.png)
+![Search Page](public/screenshots/search-page.png)
+![Stock Status](public/screenshots/inventory.png)
+![Order Confirmation](public/screenshots/orders.png)
+![Add A Delivery](public/screenshots/delivery.png)
+![Inventory Quantity Update](public/screenshots/add-inventory.png)
+![Shopping Cart](public/screenshots/cart.png)
 
 
 </details>
